@@ -11,9 +11,12 @@
 </head>
 <body>
 
-<h2>Employee Form</h2>
+<h2 th:text="${employee.id == null ? 'Add Employee' : 'Edit Employee'}"></h2>
 
-<form th:action="@{/employee}" th:object="${employee}" method="post">
+<form th:action="@{/employee/save}" th:object="${employee}" method="post">
+
+    <!-- ID ẨN: BẮT BUỘC cho chức năng EDIT -->
+    <input type="hidden" th:field="*{id}">
 
     <div>
         <label>Name:</label>
@@ -40,7 +43,11 @@
     </div>
 
     <br>
-    <button type="submit">Submit</button>
+    <button type="submit">
+        <span th:text="${employee.id == null ? 'Add' : 'Update'}"></span>
+    </button>
+
+    <a th:href="@{/employee}">Back to List</a>
 </form>
 
 </body>

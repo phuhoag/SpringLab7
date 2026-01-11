@@ -1,30 +1,42 @@
 package com.example.demo.model;
 
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
+@Entity
+@Table(name = "tbl_employee")
 public class Employee {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     @NotBlank(message = "Tên không được để trống")
-    @Size(min = 5, message = "Tên phải có ít nhất 5 ký tự")
+    @Size(min = 5, message = "Tên phải ≥ 5 ký tự")
     private String name;
 
-    @Min(value = 100, message = "Lương phải >= 100")
+    @Min(value = 100, message = "Lương phải ≥ 100")
     private double salary;
 
     @NotBlank(message = "Email không được để trống")
     @Email(message = "Email không đúng định dạng")
     private String email;
 
-    // Getter & Setter
+    // Getter Setter
+    public Long getId() {
+        return id;
+    }
+
     public String getName() {
         return name;
     }
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public double getSalary() {
